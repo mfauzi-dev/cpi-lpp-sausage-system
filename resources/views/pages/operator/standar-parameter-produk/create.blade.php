@@ -72,57 +72,52 @@
                         <h4><span class="step-badge">2</span> Data Standar Parameter Produk</h4>
                     </div>
                     <div class="card-body">
-                        <div class="table-responsive">
-                            <table class="table table-bordered table-wide" id="tableSampling">
-                                <thead>
-                                    <tr>
-                                        <th class="text-center" width="60">No</th>
-                                        <th>Sampling Ke</th>
-                                        <th>Diameter (mm)</th>
-                                        <th>Panjang (cm)</th>
-                                        <th>Berat per Pcs (gr)</th>
-                                        <th>Berat Kulit (gr)</th>
-                                        <th>Berat Adonan (gr)</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    @for ($i = 1; $i <= 5; $i++)
-                                        <tr>
-                                            <td class="text-center">{{ $i }}</td>
-                                            <td>
-                                                <input type="number" name="sampling[{{ $i }}][sampling_ke]"
-                                                    class="form-control" value="{{ old("sampling.$i.sampling_ke", $i) }}"
-                                                    min="1" max="5" readonly>
-                                            </td>
-                                            <td>
-                                                <input type="number" name="sampling[{{ $i }}][diameter]"
-                                                    class="form-control" step="0.01" min="0"
-                                                    value="{{ old("sampling.$i.diameter") }}">
-                                            </td>
-                                            <td>
-                                                <input type="number" name="sampling[{{ $i }}][panjang]"
-                                                    class="form-control" step="0.01" min="0"
-                                                    value="{{ old("sampling.$i.panjang") }}">
-                                            </td>
-                                            <td>
-                                                <input type="number" name="sampling[{{ $i }}][berat_per_pcs]"
-                                                    class="form-control" step="0.01" min="0"
-                                                    value="{{ old("sampling.$i.berat_per_pcs") }}">
-                                            </td>
-                                            <td>
-                                                <input type="number" name="sampling[{{ $i }}][berat_kulit]"
-                                                    class="form-control" step="0.01" min="0"
-                                                    value="{{ old("sampling.$i.berat_kulit") }}">
-                                            </td>
-                                            <td>
-                                                <input type="number" name="sampling[{{ $i }}][berat_adonan]"
-                                                    class="form-control" step="0.01" min="0"
-                                                    value="{{ old("sampling.$i.berat_adonan") }}">
-                                            </td>
-                                        </tr>
-                                    @endfor
-                                </tbody>
-                            </table>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="diameter">Diameter (mm)</label>
+                                <input type="text" name="diameter" id="diameter"
+                                    class="form-control @error('diameter') is-invalid @enderror"
+                                    value="{{ old('diameter') }}" placeholder="Masukkan diameter">
+                                @error('diameter')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="panjang">Panjang (cm)</label>
+                                <input type="text" name="panjang" id="panjang"
+                                    class="form-control @error('panjang') is-invalid @enderror"
+                                    value="{{ old('panjang') }}" placeholder="Masukkan panjang">
+                                @error('panjang')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="berat_per_pcs">Berat per Pcs (gr)</label>
+                                <input type="number" step="0.01" min="0" name="berat_per_pcs" id="berat_per_pcs"
+                                    class="form-control @error('berat_per_pcs') is-invalid @enderror"
+                                    value="{{ old('berat_per_pcs') }}" placeholder="Masukkan berat per pcs">
+                                @error('berat_per_pcs')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="berat_kulit">Berat Kulit (gr)</label>
+                                <input type="number" step="0.01" min="0" name="berat_kulit" id="berat_kulit"
+                                    class="form-control @error('berat_kulit') is-invalid @enderror"
+                                    value="{{ old('berat_kulit') }}" placeholder="Masukkan berat kulit">
+                                @error('berat_kulit')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="berat_adonan">Berat Adonan (gr)</label>
+                                <input type="number" step="0.01" min="0" name="berat_adonan" id="berat_adonan"
+                                    class="form-control @error('berat_adonan') is-invalid @enderror"
+                                    value="{{ old('berat_adonan') }}" placeholder="Masukkan berat adonan">
+                                @error('berat_adonan')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
+                            </div>
                         </div>
                     </div>
                 </div>

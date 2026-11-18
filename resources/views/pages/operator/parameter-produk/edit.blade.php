@@ -124,11 +124,6 @@
                                                 $param = $parameterBySampling[$i];
                                             }
 
-                                            $standar = null;
-                                            if (isset($standarBySampling[$i])) {
-                                                $standar = $standarBySampling[$i];
-                                            }
-
                                             $standarDiameter = '-';
                                             $standarPanjang = '-';
                                             $standarBeratPerPcs = '-';
@@ -137,10 +132,10 @@
 
                                             if ($standar) {
                                                 if ($standar->diameter !== null) {
-                                                    $standarDiameter = number_format($standar->diameter, 2, ',', '.');
+                                                    $standarDiameter = $standar->diameter;
                                                 }
                                                 if ($standar->panjang !== null) {
-                                                    $standarPanjang = number_format($standar->panjang, 2, ',', '.');
+                                                    $standarPanjang = $standar->panjang;
                                                 }
                                                 if ($standar->berat_per_pcs !== null) {
                                                     $standarBeratPerPcs = number_format(

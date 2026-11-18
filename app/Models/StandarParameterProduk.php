@@ -11,7 +11,6 @@ class StandarParameterProduk extends Model
 
     protected $fillable = [
         'product_id',
-        'sampling_ke',
         'diameter',
         'panjang',
         'berat_per_pcs',

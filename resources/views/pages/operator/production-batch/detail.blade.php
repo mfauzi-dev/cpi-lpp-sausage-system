@@ -244,7 +244,6 @@
             background: #FAFBF9;
         }
 
-        /* Baris total di tfoot, dibuat menonjol dari baris data biasa */
         .pb-page .table tfoot th,
         .pb-page .table tfoot td {
             background: var(--pb-primary-light);
@@ -288,14 +287,12 @@
             color: #153B35;
         }
 
-        /* Galeri foto dokumentasi */
         .pb-page .foto-gallery {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
             gap: 1rem;
         }
 
-        /* Galeri foto dokumentasi */
         .pb-page .foto-item {
             text-align: center;
             margin-bottom: 1rem;
@@ -370,7 +367,6 @@
 
         <div class="section-body">
 
-            {{-- 1. INFORMASI PRODUCTION BATCH --}}
             <div class="card mb-4">
                 <div class="card-header">
                     <h4><span class="step-badge">1</span> Informasi Production Batch</h4>
@@ -440,7 +436,6 @@
                 </div>
             </div>
 
-            {{-- 2. DOKUMENTASI FOTO --}}
             <div class="card mb-4">
                 <div class="card-header">
                     <h4><span class="step-badge">2</span> Dokumentasi Foto</h4>
@@ -478,7 +473,6 @@
                 </div>
             </div>
 
-            {{-- 3. PRODUKSI BAHAN BAKU (tambah baris -> table) --}}
             <div class="card mb-4">
                 <div class="card-header">
                     <h4><span class="step-badge">3</span> Produksi Bahan Baku</h4>
@@ -563,7 +557,6 @@
                 </div>
             </div>
 
-            {{-- 4. PENGGUNAAN MESIN (single-submit -> card) --}}
             <div class="card mb-4">
                 <div class="card-header">
                     <h4><span class="step-badge">4</span> Penggunaan Mesin</h4>
@@ -681,54 +674,121 @@
                 </div>
             </div>
 
-            {{-- 5. PARAMETER PRODUK (sampling -> table) --}}
             <div class="card mb-4">
                 <div class="card-header">
                     <h4><span class="step-badge">5</span> Parameter Produk</h4>
                 </div>
                 <div class="card-body p-0">
-                    @if ($productionBatch->parameterProduks->count())
+                    @php
+                        $parameterBySampling = [];
+                        foreach ($productionBatch->parameterProduks as $pp) {
+                            $parameterBySampling[$pp->sampling_ke] = $pp;
+                        }
+
+                        $standar = $productionBatch->standarParameterProduks->first();
+                    @endphp
+
+                    @if ($productionBatch->parameterProduks->count() || $standar)
                         <div class="table-responsive">
-                            <table class="table table-bordered">
+                            <table class="table table-bordered table-wide mb-0">
                                 <thead>
                                     <tr>
-                                        <th class="text-center">Sampling Ke</th>
-                                        <th class="text-right">Berat / 3 Pcs (gr)</th>
-                                        <th class="text-right">Diameter (mm)</th>
-                                        <th class="text-right">Panjang (cm)</th>
-                                        <th class="text-right">Berat / Pcs (gr)</th>
-                                        <th class="text-right">Berat Kulit (gr)</th>
-                                        <th class="text-right">Berat Adonan (gr)</th>
-                                        <th class="text-right">Berat / 3 Pcs Akhir (gr)</th>
+                                        <th rowspan="2" width="60" class="text-center align-middle">Sampling Ke
+                                        </th>
+                                        <th rowspan="2" class="align-middle">Berat / 3 Pcs (gr)</th>
+                                        <th colspan="2" class="text-center">Diameter (mm)</th>
+                                        <th colspan="2" class="text-center">Panjang (cm)</th>
+                                        <th colspan="2" class="text-center">Berat per Pcs (gr)</th>
+                                        <th colspan="2" class="text-center">Berat Kulit (gr)</th>
+                                        <th colspan="2" class="text-center">Berat Adonan (gr)</th>
+                                        <th rowspan="2" class="align-middle">Berat per 3 Pcs Akhir (gr)</th>
+                                    </tr>
+                                    <tr>
+                                        <th class="text-center">Standar</th>
+                                        <th class="text-center">Aktual</th>
+                                        <th class="text-center">Standar</th>
+                                        <th class="text-center">Aktual</th>
+                                        <th class="text-center">Standar</th>
+                                        <th class="text-center">Aktual</th>
+                                        <th class="text-center">Standar</th>
+                                        <th class="text-center">Aktual</th>
+                                        <th class="text-center">Standar</th>
+                                        <th class="text-center">Aktual</th>
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    @foreach ($productionBatch->parameterProduks->sortBy('sampling_ke') as $pp)
+                                    @for ($i = 1; $i <= 5; $i++)
+                                        @php
+                                            $parameterProduk = $parameterBySampling[$i] ?? null;
+
+                                            $standarDiameter =
+                                                $standar && $standar->diameter !== null ? $standar->diameter : '-';
+                                            $standarPanjang =
+                                                $standar && $standar->panjang !== null ? $standar->panjang : '-';
+                                            $standarBeratPerPcs =
+                                                $standar && $standar->berat_per_pcs !== null
+                                                    ? number_format($standar->berat_per_pcs, 2, ',', '.')
+                                                    : '-';
+                                            $standarBeratKulit =
+                                                $standar && $standar->berat_kulit !== null
+                                                    ? number_format($standar->berat_kulit, 2, ',', '.')
+                                                    : '-';
+                                            $standarBeratAdonan =
+                                                $standar && $standar->berat_adonan !== null
+                                                    ? number_format($standar->berat_adonan, 2, ',', '.')
+                                                    : '-';
+
+                                            $aktualBeratPer3Pcs =
+                                                $parameterProduk && $parameterProduk->berat_per_3pcs !== null
+                                                    ? number_format($parameterProduk->berat_per_3pcs, 2, ',', '.')
+                                                    : '-';
+                                            $aktualDiameter =
+                                                $parameterProduk && $parameterProduk->diameter !== null
+                                                    ? $parameterProduk->diameter
+                                                    : '-';
+                                            $aktualPanjang =
+                                                $parameterProduk && $parameterProduk->panjang !== null
+                                                    ? $parameterProduk->panjang
+                                                    : '-';
+                                            $aktualBeratPerPcs =
+                                                $parameterProduk && $parameterProduk->berat_per_pcs !== null
+                                                    ? number_format($parameterProduk->berat_per_pcs, 2, ',', '.')
+                                                    : '-';
+                                            $aktualBeratKulit =
+                                                $parameterProduk && $parameterProduk->berat_kulit !== null
+                                                    ? number_format($parameterProduk->berat_kulit, 2, ',', '.')
+                                                    : '-';
+                                            $aktualBeratAdonan =
+                                                $parameterProduk && $parameterProduk->berat_adonan !== null
+                                                    ? number_format($parameterProduk->berat_adonan, 2, ',', '.')
+                                                    : '-';
+                                            $aktualBeratPer3PcsAkhir =
+                                                $parameterProduk && $parameterProduk->berat_per_3pcs_akhir !== null
+                                                    ? number_format($parameterProduk->berat_per_3pcs_akhir, 2, ',', '.')
+                                                    : '-';
+                                        @endphp
                                         <tr>
-                                            <td class="text-center">{{ $pp->sampling_ke ?? '-' }}</td>
-                                            <td class="text-right">
-                                                {{ $pp->berat_per_3pcs !== null ? number_format((float) $pp->berat_per_3pcs, 2, ',', '.') : '-' }}
-                                            </td>
-                                            <td class="text-right">
-                                                {{ $pp->diameter !== null ? number_format((float) $pp->diameter, 2, ',', '.') : '-' }}
-                                            </td>
-                                            <td class="text-right">
-                                                {{ $pp->panjang !== null ? number_format((float) $pp->panjang, 2, ',', '.') : '-' }}
-                                            </td>
-                                            <td class="text-right">
-                                                {{ $pp->berat_per_pcs !== null ? number_format((float) $pp->berat_per_pcs, 2, ',', '.') : '-' }}
-                                            </td>
-                                            <td class="text-right">
-                                                {{ $pp->berat_kulit !== null ? number_format((float) $pp->berat_kulit, 2, ',', '.') : '-' }}
-                                            </td>
-                                            <td class="text-right">
-                                                {{ $pp->berat_adonan !== null ? number_format((float) $pp->berat_adonan, 2, ',', '.') : '-' }}
-                                            </td>
-                                            <td class="text-right">
-                                                {{ $pp->berat_per_3pcs_akhir !== null ? number_format((float) $pp->berat_per_3pcs_akhir, 2, ',', '.') : '-' }}
-                                            </td>
+                                            <td class="text-center font-weight-bold">{{ $i }}</td>
+                                            <td class="text-right">{{ $aktualBeratPer3Pcs }}</td>
+
+                                            <td class="text-center">{{ $standarDiameter }}</td>
+                                            <td class="text-center font-weight-bold">{{ $aktualDiameter }}</td>
+
+                                            <td class="text-center">{{ $standarPanjang }}</td>
+                                            <td class="text-center font-weight-bold">{{ $aktualPanjang }}</td>
+
+                                            <td class="text-center">{{ $standarBeratPerPcs }}</td>
+                                            <td class="text-center font-weight-bold">{{ $aktualBeratPerPcs }}</td>
+
+                                            <td class="text-center">{{ $standarBeratKulit }}</td>
+                                            <td class="text-center font-weight-bold">{{ $aktualBeratKulit }}</td>
+
+                                            <td class="text-center">{{ $standarBeratAdonan }}</td>
+                                            <td class="text-center font-weight-bold">{{ $aktualBeratAdonan }}</td>
+
+                                            <td class="text-right">{{ $aktualBeratPer3PcsAkhir }}</td>
                                         </tr>
-                                    @endforeach
+                                    @endfor
                                 </tbody>
                             </table>
                         </div>
@@ -741,62 +801,9 @@
                 </div>
             </div>
 
-            {{-- 6. STANDAR PARAMETER PRODUK (sampling -> table) --}}
             <div class="card mb-4">
                 <div class="card-header">
-                    <h4><span class="step-badge">6</span> Standar Parameter Produk</h4>
-                </div>
-                <div class="card-body p-0">
-                    @if ($productionBatch->standarParameterProduks->count())
-                        <div class="table-responsive">
-                            <table class="table table-bordered">
-                                <thead>
-                                    <tr>
-                                        <th class="text-center">Sampling Ke</th>
-                                        <th class="text-right">Diameter (mm)</th>
-                                        <th class="text-right">Panjang (cm)</th>
-                                        <th class="text-right">Berat / Pcs (gr)</th>
-                                        <th class="text-right">Berat Kulit (gr)</th>
-                                        <th class="text-right">Berat Adonan (gr)</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    @foreach ($productionBatch->standarParameterProduks->sortBy('sampling_ke') as $spp)
-                                        <tr>
-                                            <td class="text-center">{{ $spp->sampling_ke ?? '-' }}</td>
-                                            <td class="text-right">
-                                                {{ $spp->diameter !== null ? number_format((float) $spp->diameter, 2, ',', '.') : '-' }}
-                                            </td>
-                                            <td class="text-right">
-                                                {{ $spp->panjang !== null ? number_format((float) $spp->panjang, 2, ',', '.') : '-' }}
-                                            </td>
-                                            <td class="text-right">
-                                                {{ $spp->berat_per_pcs !== null ? number_format((float) $spp->berat_per_pcs, 2, ',', '.') : '-' }}
-                                            </td>
-                                            <td class="text-right">
-                                                {{ $spp->berat_kulit !== null ? number_format((float) $spp->berat_kulit, 2, ',', '.') : '-' }}
-                                            </td>
-                                            <td class="text-right">
-                                                {{ $spp->berat_adonan !== null ? number_format((float) $spp->berat_adonan, 2, ',', '.') : '-' }}
-                                            </td>
-                                        </tr>
-                                    @endforeach
-                                </tbody>
-                            </table>
-                        </div>
-                    @else
-                        <div class="process-empty">
-                            <i class="fas fa-clipboard-check d-block"></i>
-                            Belum ada data Standar Parameter Produk untuk production batch ini.
-                        </div>
-                    @endif
-                </div>
-            </div>
-
-            {{-- 7. SUHU AREA (fixed category table per entry) --}}
-            <div class="card mb-4">
-                <div class="card-header">
-                    <h4><span class="step-badge">7</span> Suhu Area</h4>
+                    <h4><span class="step-badge">6</span> Suhu Area</h4>
                 </div>
                 <div class="card-body">
                     @php
@@ -847,10 +854,9 @@
                 </div>
             </div>
 
-            {{-- 8. PARAMETER PEMASAKAN (fixed stage table per entry) --}}
             <div class="card mb-4">
                 <div class="card-header">
-                    <h4><span class="step-badge">8</span> Parameter Pemasakan</h4>
+                    <h4><span class="step-badge">7</span> Parameter Pemasakan</h4>
                 </div>
                 <div class="card-body">
                     @php
@@ -920,10 +926,9 @@
                 </div>
             </div>
 
-            {{-- 9. MONITORING PEMASAKAN (single-submit -> card) --}}
             <div class="card mb-4">
                 <div class="card-header">
-                    <h4><span class="step-badge">9</span> Monitoring Pemasakan</h4>
+                    <h4><span class="step-badge">8</span> Monitoring Pemasakan</h4>
                 </div>
                 <div class="card-body">
                     @forelse ($productionBatch->monitoringPemasakans as $mp)
@@ -1059,10 +1064,9 @@
                 </div>
             </div>
 
-            {{-- 10. MONITORING LINE BASO (single-submit -> card) --}}
             <div class="card mb-4">
                 <div class="card-header">
-                    <h4><span class="step-badge">10</span> Monitoring Line Baso</h4>
+                    <h4><span class="step-badge">9</span> Monitoring Line Baso</h4>
                 </div>
                 <div class="card-body">
                     @forelse ($productionBatch->monitoringLineBasos as $mlb)
@@ -1075,7 +1079,7 @@
                                         <div>
                                             <div class="stat-label">Suhu Air (&deg;C)</div>
                                             <div class="stat-value">
-                                                {{ $mlb->parameter_pemasakan_suhu_air !== null ? number_format((float) $mlb->parameter_pemasakan_suhu_air, 2, ',', '.') : '-' }}
+                                                {{ $mlb->parameter_pemasakan_suhu_air ?? '-' }}
                                             </div>
                                         </div>
                                     </div>
@@ -1086,7 +1090,7 @@
                                         <div>
                                             <div class="stat-label">Suhu Produk (&deg;C)</div>
                                             <div class="stat-value">
-                                                {{ $mlb->parameter_pemasakan_suhu_produk !== null ? number_format((float) $mlb->parameter_pemasakan_suhu_produk, 2, ',', '.') : '-' }}
+                                                {{ $mlb->parameter_pemasakan_suhu_produk ?? '-' }}
                                             </div>
                                         </div>
                                     </div>
@@ -1108,7 +1112,7 @@
                                         <div>
                                             <div class="stat-label">Suhu Produk Matang (&deg;C)</div>
                                             <div class="stat-value">
-                                                {{ $mlb->suhu_produk_matang !== null ? number_format((float) $mlb->suhu_produk_matang, 2, ',', '.') : '-' }}
+                                                {{ $mlb->suhu_produk_matang ?? '-' }}
                                             </div>
                                         </div>
                                     </div>
@@ -1168,10 +1172,9 @@
                 </div>
             </div>
 
-            {{-- 11. REJECT (fixed category table per entry) --}}
             <div class="card mb-4">
                 <div class="card-header">
-                    <h4><span class="step-badge">11</span> Reject</h4>
+                    <h4><span class="step-badge">10</span> Reject</h4>
                 </div>
                 <div class="card-body">
                     @forelse ($productionBatch->rejects as $reject)
@@ -1262,10 +1265,9 @@
                 </div>
             </div>
 
-            {{-- 12. PACKING DALAM (single-submit -> card) --}}
             <div class="card mb-4">
                 <div class="card-header">
-                    <h4><span class="step-badge">12</span> Packing Dalam</h4>
+                    <h4><span class="step-badge">11</span> Packing Dalam</h4>
                 </div>
                 <div class="card-body">
                     @forelse ($productionBatch->packingDalams as $pd)
@@ -1384,10 +1386,9 @@
                 </div>
             </div>
 
-            {{-- 13. STANDAR MESIN PACKING DALAM (tabel tetap per batch, satu baris per parameter mesin) --}}
             <div class="card mb-4">
                 <div class="card-header">
-                    <h4><span class="step-badge">13</span> Standar Mesin Packing Dalam</h4>
+                    <h4><span class="step-badge">12</span> Standar Mesin Packing Dalam</h4>
                 </div>
                 <div class="card-body p-0">
                     @if ($productionBatch->standarMesinPackingDalams->count())
@@ -1424,10 +1425,9 @@
                 </div>
             </div>
 
-            {{-- 14. PENGEMASAN PLASTIK PACKING DALAM (tambah baris -> table) --}}
             <div class="card mb-4">
                 <div class="card-header">
-                    <h4><span class="step-badge">14</span> Pengemasan Plastik Packing Dalam</h4>
+                    <h4><span class="step-badge">13</span> Pengemasan Plastik Packing Dalam</h4>
                 </div>
                 <div class="card-body p-0">
                     @if ($productionBatch->pengemasanPlastikPackingDalams->count())
@@ -1472,10 +1472,9 @@
                 </div>
             </div>
 
-            {{-- 15. METAL DETECTOR (tabel tetap per batch, satu baris per jenis pemeriksaan) --}}
             <div class="card mb-4">
                 <div class="card-header">
-                    <h4><span class="step-badge">15</span> Metal Detector</h4>
+                    <h4><span class="step-badge">14</span> Metal Detector</h4>
                 </div>
                 <div class="card-body p-0">
                     @if ($productionBatch->metalDetectors->count())
@@ -1518,10 +1517,9 @@
                 </div>
             </div>
 
-            {{-- 16. SAMPLING PACKING DALAM (sampling -> table) --}}
             <div class="card mb-4">
                 <div class="card-header">
-                    <h4><span class="step-badge">16</span> Sampling Packing Dalam</h4>
+                    <h4><span class="step-badge">15</span> Sampling Packing Dalam</h4>
                 </div>
                 <div class="card-body p-0">
                     @if ($productionBatch->samplingPackingDalams->count())
@@ -1566,10 +1564,9 @@
                 </div>
             </div>
 
-            {{-- 17. PACKING LUAR (single-submit -> card) --}}
             <div class="card mb-4">
                 <div class="card-header">
-                    <h4><span class="step-badge">17</span> Packing Luar</h4>
+                    <h4><span class="step-badge">16</span> Packing Luar</h4>
                 </div>
                 <div class="card-body">
                     @forelse ($productionBatch->packingLuars as $pl)
@@ -1669,10 +1666,9 @@
                 </div>
             </div>
 
-            {{-- 18. PENGEMASAN PACKING LUAR (tabel tetap per batch, satu baris per parameter packing luar) --}}
             <div class="card mb-4">
                 <div class="card-header">
-                    <h4><span class="step-badge">18</span> Pengemasan Packing Luar</h4>
+                    <h4><span class="step-badge">17</span> Pengemasan Packing Luar</h4>
                 </div>
                 <div class="card-body p-0">
                     @if ($productionBatch->pengemasanPackingLuars->count())
@@ -1715,10 +1711,9 @@
                 </div>
             </div>
 
-            {{-- 19. SAMPLING PACKING LUAR (sampling -> table) --}}
             <div class="card mb-4">
                 <div class="card-header">
-                    <h4><span class="step-badge">19</span> Sampling Packing Luar</h4>
+                    <h4><span class="step-badge">18</span> Sampling Packing Luar</h4>
                 </div>
                 <div class="card-body p-0">
                     @if ($productionBatch->samplingPackingLuars->count())
@@ -1759,10 +1754,9 @@
                 </div>
             </div>
 
-            {{-- 20. REKAPITULASI PACKING LUAR (single-submit -> card) --}}
             <div class="card mb-4">
                 <div class="card-header">
-                    <h4><span class="step-badge">20</span> Rekapitulasi Packing Luar</h4>
+                    <h4><span class="step-badge">19</span> Rekapitulasi Packing Luar</h4>
                 </div>
                 <div class="card-body">
                     @forelse ($productionBatch->rekapitulasiPackingLuars as $rpl)
@@ -1901,10 +1895,9 @@
                 </div>
             </div>
 
-            {{-- 21. KARTON BOX PACKING LUAR (tambah baris -> table) --}}
             <div class="card mb-4">
                 <div class="card-header">
-                    <h4><span class="step-badge">21</span> Karton Box Packing Luar</h4>
+                    <h4><span class="step-badge">20</span> Karton Box Packing Luar</h4>
                 </div>
                 <div class="card-body p-0">
                     @if ($productionBatch->kartonBoxPackingLuar->count())
@@ -1949,7 +1942,6 @@
                 </div>
             </div>
 
-            {{-- ACTIONS --}}
             <div class="card card-final">
                 <div class="card-body">
                     <div class="d-flex justify-content-between align-items-center flex-wrap" style="gap: .5rem;">

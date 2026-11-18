@@ -156,8 +156,8 @@ class LaporanPengendalianProdukSausageSheetDua extends LaporanPengendalianProduk
             $standarBeratAdonan = '-';
 
             if ($standar) {
-                $standarDiameter = $this->number($standar->diameter);
-                $standarPanjang = $this->number($standar->panjang);
+                $standarDiameter = $this->val($standar->diameter);
+                $standarPanjang = $this->val($standar->panjang);
                 $standarBeratPerPcs = $this->number($standar->berat_per_pcs);
                 $standarBeratKulit = $this->number($standar->berat_kulit);
                 $standarBeratAdonan = $this->number($standar->berat_adonan);

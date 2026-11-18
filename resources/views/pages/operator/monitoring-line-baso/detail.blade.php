@@ -121,7 +121,7 @@
                                 <div>
                                     <div class="stat-label">Suhu Air</div>
                                     <div class="stat-value">
-                                        {{ $monitoringLineBaso->parameter_pemasakan_suhu_air !== null ? number_format((float) $monitoringLineBaso->parameter_pemasakan_suhu_air, 2, ',', '.') . ' °C' : '-' }}
+                                        {{ $monitoringLineBaso->parameter_pemasakan_suhu_air !== null ? $monitoringLineBaso->parameter_pemasakan_suhu_air . ' °C' : '-' }}
                                     </div>
                                 </div>
                             </div>
@@ -132,7 +132,7 @@
                                 <div>
                                     <div class="stat-label">Suhu Produk</div>
                                     <div class="stat-value">
-                                        {{ $monitoringLineBaso->parameter_pemasakan_suhu_produk !== null ? number_format((float) $monitoringLineBaso->parameter_pemasakan_suhu_produk, 2, ',', '.') . ' °C' : '-' }}
+                                        {{ $monitoringLineBaso->parameter_pemasakan_suhu_produk !== null ? $monitoringLineBaso->parameter_pemasakan_suhu_produk . ' °C' : '-' }}
                                     </div>
                                 </div>
                             </div>
@@ -207,7 +207,7 @@
                                 <div>
                                     <div class="stat-label">Suhu Produk Matang</div>
                                     <div class="stat-value">
-                                        {{ $monitoringLineBaso->suhu_produk_matang !== null ? number_format((float) $monitoringLineBaso->suhu_produk_matang, 2, ',', '.') . ' °C' : '-' }}
+                                        {{ $monitoringLineBaso->suhu_produk_matang !== null ? $monitoringLineBaso->suhu_produk_matang . ' °C' : '-' }}
                                     </div>
                                 </div>
                             </div>

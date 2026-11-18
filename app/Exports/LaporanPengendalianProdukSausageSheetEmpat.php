@@ -113,14 +113,14 @@ class LaporanPengendalianProdukSausageSheetEmpat extends LaporanPengendalianProd
             $pb->monitoringLineBasos
                 ->map(fn ($m) => [
                     $this->val($m->line_baso),
-                    $this->number($m->parameter_pemasakan_suhu_air),
-                    $this->number($m->parameter_pemasakan_suhu_produk),
+                    $this->val($m->parameter_pemasakan_suhu_air),
+                    $this->val($m->parameter_pemasakan_suhu_produk),
                     $this->val($m->parameter_pemasakan_bentuk),
                     $this->time($m->waktu_forming_mulai),
                     $this->time($m->waktu_forming_selesai),
                     $this->time($m->cooling_down_mulai),
                     $this->time($m->cooling_down_selesai),
-                    $this->number($m->suhu_produk_matang),
+                    $this->val($m->suhu_produk_matang),
                 ])
                 ->values()
                 ->all()

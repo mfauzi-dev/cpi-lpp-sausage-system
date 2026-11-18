@@ -47,12 +47,12 @@ class ParameterProdukController extends Controller
             ->latest('tanggal')
             ->get();
 
-        $standarParameterProduks = StandarParameterProduk::orderBy('sampling_ke')->get();
+        $standarParameterProduks = StandarParameterProduk::all();
 
         $standarMap = [];
 
         foreach ($standarParameterProduks as $standar) {
-            $standarMap[$standar->product_id][$standar->sampling_ke] = [
+            $standarMap[$standar->product_id] = [
                 'diameter' => $standar->diameter,
                 'panjang' => $standar->panjang,
                 'berat_per_pcs' => $standar->berat_per_pcs,
@@ -148,19 +148,11 @@ class ParameterProdukController extends Controller
             $parameterBySampling[$item->sampling_ke] = $item;
         }
 
-        $standarParameterProduks = StandarParameterProduk::where('product_id', $productionBatch->product_id)
-            ->orderBy('sampling_ke')
-            ->get();
-
-        $standarBySampling = [];
-
-        foreach ($standarParameterProduks as $standar) {
-            $standarBySampling[$standar->sampling_ke] = $standar;
-        }
+        $standar = StandarParameterProduk::where('product_id', $productionBatch->product_id)->first();
 
         return view(
             'pages.operator.parameter-produk.detail',
-            compact('productionBatch', 'parameterProduks', 'parameterBySampling', 'standarBySampling')
+            compact('productionBatch', 'parameterProduks', 'parameterBySampling', 'standar')
         );
     }
 
@@ -180,19 +172,11 @@ class ParameterProdukController extends Controller
             $parameterBySampling[$item->sampling_ke] = $item;
         }
 
-        $standarParameterProduks = StandarParameterProduk::where('product_id', $productionBatch->product_id)
-            ->orderBy('sampling_ke')
-            ->get();
-
-        $standarBySampling = [];
-
-        foreach ($standarParameterProduks as $standar) {
-            $standarBySampling[$standar->sampling_ke] = $standar;
-        }
+        $standar = StandarParameterProduk::where('product_id', $productionBatch->product_id)->first();
 
         return view(
             'pages.operator.parameter-produk.edit',
-            compact('productionBatch', 'parameterBySampling', 'standarBySampling')
+            compact('productionBatch', 'parameterBySampling', 'standar')
         );
     }
 
@@ -349,19 +333,11 @@ class ParameterProdukController extends Controller
             $parameterBySampling[$item->sampling_ke] = $item;
         }
 
-        $standarParameterProduks = StandarParameterProduk::where('product_id', $productionBatch->product_id)
-            ->orderBy('sampling_ke')
-            ->get();
-
-        $standarBySampling = [];
-
-        foreach ($standarParameterProduks as $standar) {
-            $standarBySampling[$standar->sampling_ke] = $standar;
-        }
+        $standar = StandarParameterProduk::where('product_id', $productionBatch->product_id)->first();
 
         return view(
             'pages.manager.parameter-produk.detail',
-            compact('productionBatch', 'parameterProduks', 'parameterBySampling', 'standarBySampling')
+            compact('productionBatch', 'parameterProduks', 'parameterBySampling', 'standar')
         );
     }
 }

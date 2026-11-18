@@ -108,8 +108,7 @@
                             </div>
                             <div class="col-md-4 mb-3">
                                 <label for="parameter_pemasakan_suhu_air">Suhu Air (°C)</label>
-                                <input type="number" step="0.01" name="parameter_pemasakan_suhu_air"
-                                    id="parameter_pemasakan_suhu_air"
+                                <input type="text" name="parameter_pemasakan_suhu_air" id="parameter_pemasakan_suhu_air"
                                     class="form-control @error('parameter_pemasakan_suhu_air') is-invalid @enderror"
                                     value="{{ old('parameter_pemasakan_suhu_air', $monitoringLineBaso->parameter_pemasakan_suhu_air) }}"
                                     placeholder="Masukkan suhu air">
@@ -119,7 +118,7 @@
                             </div>
                             <div class="col-md-4 mb-3">
                                 <label for="parameter_pemasakan_suhu_produk">Suhu Produk (°C)</label>
-                                <input type="number" step="0.01" name="parameter_pemasakan_suhu_produk"
+                                <input type="text" name="parameter_pemasakan_suhu_produk"
                                     id="parameter_pemasakan_suhu_produk"
                                     class="form-control @error('parameter_pemasakan_suhu_produk') is-invalid @enderror"
                                     value="{{ old('parameter_pemasakan_suhu_produk', $monitoringLineBaso->parameter_pemasakan_suhu_produk) }}"
@@ -206,7 +205,7 @@
                             </div>
                             <div class="col-md-4 mb-3">
                                 <label for="suhu_produk_matang">Suhu Produk Matang (°C)</label>
-                                <input type="number" step="0.01" name="suhu_produk_matang" id="suhu_produk_matang"
+                                <input type="text" name="suhu_produk_matang" id="suhu_produk_matang"
                                     class="form-control @error('suhu_produk_matang') is-invalid @enderror"
                                     value="{{ old('suhu_produk_matang', $monitoringLineBaso->suhu_produk_matang) }}"
                                     placeholder="Masukkan suhu produk matang">

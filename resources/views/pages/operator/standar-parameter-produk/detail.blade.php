@@ -48,95 +48,55 @@
                             </div>
                         </div>
                     </div>
-
-                    <div class="row">
-                        <div class="col-md-12 mb-3">
-                            <div class="stat-card">
-                                <div class="stat-icon">
-                                    <i class="fas fa-vials"></i>
-                                </div>
-                                <div>
-                                    <div class="stat-label">Jumlah Sampling</div>
-                                    <div class="stat-value">
-                                        {{ $standarParameterProduks->count() }} sampling
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
                 </div>
             </div>
 
             <div class="card mb-4">
                 <div class="card-header">
-                    <h4><span class="step-badge">2</span> Data Sampling</h4>
+                    <h4><span class="step-badge">2</span> Data Standar Parameter Produk</h4>
                 </div>
                 <div class="card-body p-0">
                     <div class="table-responsive">
                         <table class="table table-bordered table-wide mb-0">
                             <thead>
                                 <tr>
-                                    <th width="60" class="text-center">Sampling Ke</th>
                                     <th>Diameter (mm)</th>
                                     <th>Panjang (cm)</th>
                                     <th>Berat per Pcs (gr)</th>
                                     <th>Berat Kulit (gr)</th>
                                     <th>Berat Adonan (gr)</th>
-                                    <th width="120" class="text-center">Aksi</th>
+                                    <th width="160" class="text-center">Aksi</th>
                                 </tr>
                             </thead>
                             <tbody>
-                                @forelse ($standarParameterProduks as $standarParameterProduk)
-                                    <tr>
-                                        <td class="text-center font-weight-bold">
-                                            {{ $standarParameterProduk->sampling_ke }}
-                                        </td>
-                                        <td>
-                                            {{ $standarParameterProduk->diameter !== null ? number_format($standarParameterProduk->diameter, 2, ',', '.') : '-' }}
-                                        </td>
-                                        <td>
-                                            {{ $standarParameterProduk->panjang !== null ? number_format($standarParameterProduk->panjang, 2, ',', '.') : '-' }}
-                                        </td>
-                                        <td>
-                                            {{ $standarParameterProduk->berat_per_pcs !== null ? number_format($standarParameterProduk->berat_per_pcs, 2, ',', '.') : '-' }}
-                                        </td>
-                                        <td>
-                                            {{ $standarParameterProduk->berat_kulit !== null ? number_format($standarParameterProduk->berat_kulit, 2, ',', '.') : '-' }}
-                                        </td>
-                                        <td>
-                                            {{ $standarParameterProduk->berat_adonan !== null ? number_format($standarParameterProduk->berat_adonan, 2, ',', '.') : '-' }}
-                                        </td>
-                                        <td class="text-center">
-                                            <div class="action-buttons">
-                                                <a href="{{ route('operator.standar-parameter-produk.edit', $standarParameterProduk->id) }}"
-                                                    class="btn btn-outline-warning btn-sm" title="Edit">
-                                                    <i class="fas fa-edit"></i> Edit
-                                                </a>
-
-                                                <form
-                                                    action="{{ route('operator.standar-parameter-produk.destroy', $standarParameterProduk->id) }}"
-                                                    method="POST" class="d-inline"
-                                                    onsubmit="return confirm('Yakin ingin menghapus sampling ke-{{ $standarParameterProduk->sampling_ke }} ini?')">
-                                                    @csrf
-                                                    @method('DELETE')
-                                                    <button type="submit" class="btn btn-outline-danger btn-sm"
-                                                        title="Hapus">
-                                                        <i class="fas fa-trash"></i> Delete
-                                                    </button>
-                                                </form>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                @empty
-                                    <tr>
-                                        <td colspan="7">
-                                            <div class="empty-state">
-                                                <i class="fas fa-vials d-block"></i>
-                                                <div>Belum ada data sampling.</div>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                @endforelse
+                                <tr>
+                                    <td>{{ $standarParameterProduk->diameter ?? '-' }}</td>
+                                    <td>{{ $standarParameterProduk->panjang ?? '-' }}</td>
+                                    <td>{{ $standarParameterProduk->berat_per_pcs !== null ? number_format($standarParameterProduk->berat_per_pcs, 2, ',', '.') : '-' }}
+                                    </td>
+                                    <td>{{ $standarParameterProduk->berat_kulit !== null ? number_format($standarParameterProduk->berat_kulit, 2, ',', '.') : '-' }}
+                                    </td>
+                                    <td>{{ $standarParameterProduk->berat_adonan !== null ? number_format($standarParameterProduk->berat_adonan, 2, ',', '.') : '-' }}
+                                    </td>
+                                    <td class="text-center">
+                                        <div class="action-buttons">
+                                            <a href="{{ route('operator.standar-parameter-produk.edit', $standarParameterProduk->id) }}"
+                                                class="btn btn-outline-warning btn-sm" title="Edit">
+                                                <i class="fas fa-edit"></i> Edit
+                                            </a>
+                                            <form
+                                                action="{{ route('operator.standar-parameter-produk.destroy', $standarParameterProduk->id) }}"
+                                                method="POST" class="d-inline"
+                                                onsubmit="return confirm('Yakin ingin menghapus data ini?')">
+                                                @csrf
+                                                @method('DELETE')
+                                                <button type="submit" class="btn btn-outline-danger btn-sm" title="Hapus">
+                                                    <i class="fas fa-trash"></i> Delete
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </td>
+                                </tr>
                             </tbody>
                         </table>
                     </div>

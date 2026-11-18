@@ -68,14 +68,14 @@ class MonitoringLineBasoController extends Controller
         $request->validate([
             'production_batch_id' => ['required', 'exists:production_batches,id'],
             'line_baso' => ['nullable', 'string', 'max:50'],
-            'parameter_pemasakan_suhu_air' => ['nullable', 'numeric'],
-            'parameter_pemasakan_suhu_produk' => ['nullable', 'numeric'],
+            'parameter_pemasakan_suhu_air' => ['nullable'],
+            'parameter_pemasakan_suhu_produk' => ['nullable'],
             'parameter_pemasakan_bentuk' => ['nullable', 'string', 'max:255'],
             'waktu_forming_mulai' => ['nullable', 'date_format:H:i'],
             'waktu_forming_selesai' => ['nullable', 'date_format:H:i'],
             'cooling_down_mulai' => ['nullable', 'date_format:H:i'],
             'cooling_down_selesai' => ['nullable', 'date_format:H:i'],
-            'suhu_produk_matang' => ['nullable', 'numeric'],
+            'suhu_produk_matang' => ['nullable'],
         ]);
 
         DB::beginTransaction();
@@ -125,14 +125,14 @@ class MonitoringLineBasoController extends Controller
         $request->validate([
             'production_batch_id' => ['required', 'exists:production_batches,id'],
             'line_baso' => ['nullable', 'string', 'max:50'],
-            'parameter_pemasakan_suhu_air' => ['nullable', 'numeric'],
-            'parameter_pemasakan_suhu_produk' => ['nullable', 'numeric'],
+            'parameter_pemasakan_suhu_air' => ['nullable'],
+            'parameter_pemasakan_suhu_produk' => ['nullable'],
             'parameter_pemasakan_bentuk' => ['nullable', 'string', 'max:255'],
             'waktu_forming_mulai' => ['nullable', 'date_format:H:i'],
             'waktu_forming_selesai' => ['nullable', 'date_format:H:i'],
             'cooling_down_mulai' => ['nullable', 'date_format:H:i'],
             'cooling_down_selesai' => ['nullable', 'date_format:H:i'],
-            'suhu_produk_matang' => ['nullable', 'numeric'],
+            'suhu_produk_matang' => ['nullable'],
         ]);
 
         $monitoringLineBaso = MonitoringLineBaso::findOrFail($id);

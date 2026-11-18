@@ -77,7 +77,7 @@
                             <tr>
                                 <th class="text-center" width="60">No</th>
                                 <th>Nama Produk</th>
-                                <th class="text-center">Jumlah Sampling</th>
+                                <th class="text-center">Status</th>
                                 <th class="text-center" width="150">Action</th>
                             </tr>
                         </thead>
@@ -87,7 +87,7 @@
                                     <td class="text-center">{{ $products->firstItem() + $index }}</td>
                                     <td>{{ $product->name }}</td>
                                     <td class="text-center">
-                                        {{ $product->standar_parameter_produks_count }} sampling
+                                        <span class="badge badge-success">Sudah Diisi</span>
                                     </td>
                                     <td class="text-center">
                                         <div class="action-buttons">

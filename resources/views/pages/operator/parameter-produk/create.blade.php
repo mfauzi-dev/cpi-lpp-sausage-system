@@ -134,40 +134,40 @@
                                                     value="{{ old("sampling.$i.berat_per_3pcs") }}">
                                             </td>
 
-                                            <td class="text-center text-muted align-middle standar-value"
-                                                data-sampling="{{ $i }}" data-field="diameter">-</td>
+                                            <td class="text-center align-middle standar-value" data-field="diameter">-
+                                            </td>
                                             <td>
                                                 <input type="number" name="sampling[{{ $i }}][diameter]"
                                                     class="form-control" step="0.01" min="0"
                                                     value="{{ old("sampling.$i.diameter") }}">
                                             </td>
 
-                                            <td class="text-center text-muted align-middle standar-value"
-                                                data-sampling="{{ $i }}" data-field="panjang">-</td>
+                                            <td class="text-center align-middle standar-value" data-field="panjang">-</td>
                                             <td>
                                                 <input type="number" name="sampling[{{ $i }}][panjang]"
                                                     class="form-control" step="0.01" min="0"
                                                     value="{{ old("sampling.$i.panjang") }}">
                                             </td>
 
-                                            <td class="text-center text-muted align-middle standar-value"
-                                                data-sampling="{{ $i }}" data-field="berat_per_pcs">-</td>
+                                            <td class="text-center align-middle standar-value" data-field="berat_per_pcs">
+                                                -
+                                            </td>
                                             <td>
                                                 <input type="number" name="sampling[{{ $i }}][berat_per_pcs]"
                                                     class="form-control" step="0.01" min="0"
                                                     value="{{ old("sampling.$i.berat_per_pcs") }}">
                                             </td>
 
-                                            <td class="text-center text-muted align-middle standar-value"
-                                                data-sampling="{{ $i }}" data-field="berat_kulit">-</td>
+                                            <td class="text-center align-middle standar-value" data-field="berat_kulit">-
+                                            </td>
                                             <td>
                                                 <input type="number" name="sampling[{{ $i }}][berat_kulit]"
                                                     class="form-control" step="0.01" min="0"
                                                     value="{{ old("sampling.$i.berat_kulit") }}">
                                             </td>
 
-                                            <td class="text-center text-muted align-middle standar-value"
-                                                data-sampling="{{ $i }}" data-field="berat_adonan">-</td>
+                                            <td class="text-center align-middle standar-value" data-field="berat_adonan">-
+                                            </td>
                                             <td>
                                                 <input type="number" name="sampling[{{ $i }}][berat_adonan]"
                                                     class="form-control" step="0.01" min="0"
@@ -224,15 +224,35 @@
                 $('.standar-value').text('-');
             }
 
-            function formatAngka(value) {
+            function formatDecimal(value) {
                 if (value === null || value === undefined || value === '') {
                     return '-';
                 }
 
-                return Number(value).toLocaleString('id-ID', {
+                const num = Number(value);
+
+                if (isNaN(num)) {
+                    return '-';
+                }
+
+                return num.toLocaleString('id-ID', {
                     minimumFractionDigits: 2,
                     maximumFractionDigits: 2
                 });
+            }
+
+            function formatStandarValue(field, value) {
+                if (value === null || value === undefined || value === '') {
+                    return '-';
+                }
+
+                // diameter & panjang sekarang string bebas (bisa non-angka, misal "10-12")
+                if (field === 'diameter' || field === 'panjang') {
+                    return value;
+                }
+
+                // field lain (berat_per_pcs, dll) tetap decimal murni
+                return formatDecimal(value);
             }
 
             function tampilkanStandar(productId) {
@@ -249,13 +269,8 @@
                 }
 
                 $('.standar-value').each(function() {
-                    const sampling = $(this).attr('data-sampling');
                     const field = $(this).attr('data-field');
-                    const standarSampling = standarProduk[sampling];
-
-                    if (standarSampling) {
-                        $(this).text(formatAngka(standarSampling[field]));
-                    }
+                    $(this).text(formatStandarValue(field, standarProduk[field]));
                 });
             }
 

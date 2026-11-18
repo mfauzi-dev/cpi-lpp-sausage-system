@@ -67,18 +67,8 @@
                     <div class="card-body">
                         <div class="row">
                             <div class="col-md-6 mb-3">
-                                <label for="sampling_ke">Sampling Ke <span class="text-danger">*</span></label>
-                                <input type="number" name="sampling_ke" id="sampling_ke" min="1" max="5"
-                                    class="form-control @error('sampling_ke') is-invalid @enderror"
-                                    value="{{ old('sampling_ke', $standarParameterProduk->sampling_ke) }}" required
-                                    readonly>
-                                @error('sampling_ke')
-                                    <div class="invalid-feedback">{{ $message }}</div>
-                                @enderror
-                            </div>
-                            <div class="col-md-6 mb-3">
                                 <label for="diameter">Diameter (mm)</label>
-                                <input type="number" step="0.01" min="0" name="diameter" id="diameter"
+                                <input type="text" name="diameter" id="diameter"
                                     class="form-control @error('diameter') is-invalid @enderror"
                                     value="{{ old('diameter', $standarParameterProduk->diameter) }}"
                                     placeholder="Masukkan diameter">
@@ -88,7 +78,7 @@
                             </div>
                             <div class="col-md-6 mb-3">
                                 <label for="panjang">Panjang (cm)</label>
-                                <input type="number" step="0.01" min="0" name="panjang" id="panjang"
+                                <input type="text" name="panjang" id="panjang"
                                     class="form-control @error('panjang') is-invalid @enderror"
                                     value="{{ old('panjang', $standarParameterProduk->panjang) }}"
                                     placeholder="Masukkan panjang">

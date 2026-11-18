@@ -142,11 +142,6 @@
                                             $parameterProduk = $parameterBySampling[$i];
                                         }
 
-                                        $standar = null;
-                                        if (isset($standarBySampling[$i])) {
-                                            $standar = $standarBySampling[$i];
-                                        }
-
                                         $standarDiameter = '-';
                                         $standarPanjang = '-';
                                         $standarBeratPerPcs = '-';
@@ -155,10 +150,10 @@
 
                                         if ($standar) {
                                             if ($standar->diameter !== null) {
-                                                $standarDiameter = number_format($standar->diameter, 2, ',', '.');
+                                                $standarDiameter = $standar->diameter;
                                             }
                                             if ($standar->panjang !== null) {
-                                                $standarPanjang = number_format($standar->panjang, 2, ',', '.');
+                                                $standarPanjang = $standar->panjang;
                                             }
                                             if ($standar->berat_per_pcs !== null) {
                                                 $standarBeratPerPcs = number_format(
@@ -247,19 +242,19 @@
                                         <td class="text-center font-weight-bold">{{ $i }}</td>
                                         <td>{{ $aktualBeratPer3Pcs }}</td>
 
-                                        <td class="text-center text-muted">{{ $standarDiameter }}</td>
+                                        <td class="text-center">{{ $standarDiameter }}</td>
                                         <td class="text-center font-weight-bold">{{ $aktualDiameter }}</td>
 
-                                        <td class="text-center text-muted">{{ $standarPanjang }}</td>
+                                        <td class="text-center">{{ $standarPanjang }}</td>
                                         <td class="text-center font-weight-bold">{{ $aktualPanjang }}</td>
 
-                                        <td class="text-center text-muted">{{ $standarBeratPerPcs }}</td>
+                                        <td class="text-center">{{ $standarBeratPerPcs }}</td>
                                         <td class="text-center font-weight-bold">{{ $aktualBeratPerPcs }}</td>
 
-                                        <td class="text-center text-muted">{{ $standarBeratKulit }}</td>
+                                        <td class="text-center">{{ $standarBeratKulit }}</td>
                                         <td class="text-center font-weight-bold">{{ $aktualBeratKulit }}</td>
 
-                                        <td class="text-center text-muted">{{ $standarBeratAdonan }}</td>
+                                        <td class="text-center">{{ $standarBeratAdonan }}</td>
                                         <td class="text-center font-weight-bold">{{ $aktualBeratAdonan }}</td>
 
                                         <td>{{ $aktualBeratPer3PcsAkhir }}</td>

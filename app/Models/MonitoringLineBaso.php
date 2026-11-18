@@ -22,12 +22,6 @@ class MonitoringLineBaso extends Model
         'suhu_produk_matang',
     ];
 
-    protected $casts = [
-        'parameter_pemasakan_suhu_air' => 'decimal:2',
-        'parameter_pemasakan_suhu_produk' => 'decimal:2',
-        'suhu_produk_matang' => 'decimal:2',
-    ];
-
     public function productionBatch()
     {
         return $this->belongsTo(ProductionBatch::class);
