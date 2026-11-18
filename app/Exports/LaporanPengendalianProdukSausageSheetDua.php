@@ -50,20 +50,13 @@ class LaporanPengendalianProdukSausageSheetDua extends LaporanPengendalianProduk
                 ->all()
         );
 
-        // ------------------------------------------------------------------
-        // PARAMETER PRODUK (Standar + Aktual per sampling, seperti halaman detail)
-        // ------------------------------------------------------------------
         $parameterBySampling = [];
 
         foreach ($pb->parameterProduks as $p) {
             $parameterBySampling[(int) $p->sampling_ke] = $p;
         }
 
-        $standarBySampling = [];
-
-        foreach ($pb->standarParameterProduks as $s) {
-            $standarBySampling[(int) $s->sampling_ke] = $s;
-        }
+        $standar = $pb->standarParameterProduks->first();
 
         $this->sectionTitle($sheet, $row, 'PARAMETER PRODUK');
 
@@ -137,12 +130,6 @@ class LaporanPengendalianProdukSausageSheetDua extends LaporanPengendalianProduk
         $row = $headerRow2 + 1;
 
         for ($i = 1; $i <= 5; $i++) {
-            $standar = null;
-
-            if (isset($standarBySampling[$i])) {
-                $standar = $standarBySampling[$i];
-            }
-
             $parameterProduk = null;
 
             if (isset($parameterBySampling[$i])) {
@@ -173,8 +160,8 @@ class LaporanPengendalianProdukSausageSheetDua extends LaporanPengendalianProduk
 
             if ($parameterProduk) {
                 $aktualBeratPer3Pcs = $this->number($parameterProduk->berat_per_3pcs);
-                $aktualDiameter = $this->number($parameterProduk->diameter);
-                $aktualPanjang = $this->number($parameterProduk->panjang);
+                $aktualDiameter = $this->val($parameterProduk->diameter);
+                $aktualPanjang = $this->val($parameterProduk->panjang);
                 $aktualBeratPerPcs = $this->number($parameterProduk->berat_per_pcs);
                 $aktualBeratKulit = $this->number($parameterProduk->berat_kulit);
                 $aktualBeratAdonan = $this->number($parameterProduk->berat_adonan);
