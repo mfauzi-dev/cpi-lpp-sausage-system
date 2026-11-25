@@ -185,7 +185,7 @@
                                         </div>
 
                                         <input type="file" name="{{ $field }}" id="{{ $field }}"
-                                            accept="image/*" capture="environment"
+                                            accept="image/*"
                                             class="form-control foto-input @error($field) is-invalid @enderror"
                                             data-preview-target="preview-{{ $field }}"
                                             data-preview-wrapper="preview-wrapper-{{ $field }}">
