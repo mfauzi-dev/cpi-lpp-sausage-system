@@ -83,6 +83,7 @@ class ParameterPemasakanController extends Controller
             'drying_4_rh' => ['nullable', 'numeric'],
             'drying_4_waktu' => ['nullable', 'numeric'],
             'suhu_produk_matang' => ['nullable', 'numeric'],
+            'note' => ['nullable', 'string'],
         ]);
  
         DB::beginTransaction();
@@ -110,6 +111,7 @@ class ParameterPemasakanController extends Controller
                 'drying_4_rh' => $request->drying_4_rh,
                 'drying_4_waktu' => $request->drying_4_waktu,
                 'suhu_produk_matang' => $request->suhu_produk_matang,
+                'note' => $request->note,
             ]);
  
             DB::commit();
@@ -162,6 +164,7 @@ class ParameterPemasakanController extends Controller
             'drying_4_rh' => ['nullable', 'numeric'],
             'drying_4_waktu' => ['nullable', 'numeric'],
             'suhu_produk_matang' => ['nullable', 'numeric'],
+            'note' => ['nullable', 'string'],
         ]);
  
         $parameterPemasakan = ParameterPemasakan::findOrFail($id);
@@ -191,6 +194,7 @@ class ParameterPemasakanController extends Controller
                 'drying_4_rh' => $request->drying_4_rh,
                 'drying_4_waktu' => $request->drying_4_waktu,
                 'suhu_produk_matang' => $request->suhu_produk_matang,
+                'note' => $request->note,
             ]);
  
             DB::commit();

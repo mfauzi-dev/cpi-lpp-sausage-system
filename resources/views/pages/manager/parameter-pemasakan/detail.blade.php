@@ -115,6 +115,14 @@
                             </div>
                         </div>
                     </div>
+                    <div class="row">
+                        <div class="col-md-12 mb-3">
+                            <div class="info-box">
+                                <div class="info-label">Catatan</div>
+                                <div class="info-value">{{ $parameterPemasakan->note ?: '-' }}</div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
 

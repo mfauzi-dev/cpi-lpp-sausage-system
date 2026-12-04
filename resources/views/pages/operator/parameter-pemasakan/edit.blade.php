@@ -127,6 +127,16 @@
                                 @enderror
                             </div>
                         </div>
+                        <div class="row">
+                            <div class="col-md-12 mb-3">
+                                <label for="note">Catatan</label>
+                                <textarea name="note" id="note" rows="3" class="form-control @error('note') is-invalid @enderror"
+                                    placeholder="Masukkan catatan tambahan (opsional)">{{ old('note', $parameterPemasakan->note) }}</textarea>
+                                @error('note')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
+                            </div>
+                        </div>
                     </div>
                 </div>
 

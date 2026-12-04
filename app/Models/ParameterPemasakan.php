@@ -31,6 +31,7 @@ class ParameterPemasakan extends Model
         'drying_4_rh',
         'drying_4_waktu',
         'suhu_produk_matang',
+        'note',
     ];
 
     protected $casts = [
