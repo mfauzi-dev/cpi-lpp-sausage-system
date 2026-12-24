@@ -46,165 +46,167 @@ class DashboardController extends Controller
                 return $this->adminProductionDashboard();
 
             case 'Operator':
-                return $this->operatorDashboard();
+                return $this->operatorDashboard($request);
 
             default:
                 abort(403);
         }
     }
 
-    public function operatorDashboard()
+    public function operatorDashboard(Request $request)
     {
         $user    = auth()->user();
-        $tanggal = Carbon::today();
+        $tanggal = Carbon::parse($request->query('date') ?: Carbon::today()->toDateString());
 
-        $menuDefinitions = [
-
-            ['area' => 'Meat Preparation', 'label' => 'Produksi Bahan Baku', 'relation' => 'produksiBahanBaku', 'createRoute' => 'operator.produksi-bahan-baku.create', 'detailRoute' => 'operator.produksi-bahan-baku.detail', 'detailParam' => 'id'],
-            ['area' => 'Meat Preparation', 'label' => 'Penggunaan Mesin', 'relation' => 'pengguaanMesins', 'createRoute' => 'operator.penggunaan-mesin.create', 'detailRoute' => 'operator.penggunaan-mesin.detail', 'detailParam' => 'id'],
-            ['area' => 'Meat Preparation', 'label' => 'Parameter Produk', 'relation' => 'parameterProduks', 'createRoute' => 'operator.parameter-produk.create', 'detailRoute' => 'operator.parameter-produk.detail', 'detailParam' => 'id'],
-            ['area' => 'Meat Preparation', 'label' => 'Suhu Area', 'relation' => 'suhuAreas', 'createRoute' => 'operator.suhu-area.create', 'detailRoute' => 'operator.suhu-area.detail', 'detailParam' => 'id'],
-            ['area' => 'Meat Preparation', 'label' => 'Parameter Pemasakan', 'relation' => 'parameterPemasakans', 'createRoute' => 'operator.parameter-pemasakan.create', 'detailRoute' => 'operator.parameter-pemasakan.detail', 'detailParam' => 'id'],
-            ['area' => 'Meat Preparation', 'label' => 'Monitoring Pemasakan', 'relation' => 'monitoringPemasakans', 'createRoute' => 'operator.monitoring-pemasakan.create', 'detailRoute' => 'operator.monitoring-pemasakan.detail', 'detailParam' => 'id'],
-            ['area' => 'Meat Preparation', 'label' => 'Monitoring Line Baso', 'relation' => 'monitoringLineBasos', 'createRoute' => 'operator.monitoring-line-baso.create', 'detailRoute' => 'operator.monitoring-line-baso.detail', 'detailParam' => 'id'],
-
-            ['area' => 'Reject', 'label' => 'Reject', 'relation' => 'rejects', 'createRoute' => 'operator.reject.create', 'detailRoute' => 'operator.reject.detail', 'detailParam' => 'id'],
-
-            ['area' => 'Packing Dalam', 'label' => 'Packing Dalam', 'relation' => 'packingDalams', 'createRoute' => 'operator.packing-dalam.create', 'detailRoute' => 'operator.packing-dalam.detail', 'detailParam' => 'id'],
-            ['area' => 'Packing Dalam', 'label' => 'Standar Mesin Packing Dalam', 'relation' => 'standarMesinPackingDalams', 'createRoute' => 'operator.standar-mesin-packing-dalam.create', 'detailRoute' => 'operator.standar-mesin-packing-dalam.detail', 'detailParam' => 'id'],
-            ['area' => 'Packing Dalam', 'label' => 'Pengemasan Plastik Packing Dalam', 'relation' => 'pengemasanPlastikPackingDalams', 'createRoute' => 'operator.pengemasan-plastik-packing-dalam.create', 'detailRoute' => 'operator.pengemasan-plastik-packing-dalam.detail', 'detailParam' => 'id'],
-            ['area' => 'Packing Dalam', 'label' => 'Metal Detector', 'relation' => 'metalDetectors', 'createRoute' => 'operator.metal-detector.create', 'detailRoute' => 'operator.metal-detector.detail', 'detailParam' => 'id'],
-            ['area' => 'Packing Dalam', 'label' => 'Sampling Packing Dalam', 'relation' => 'samplingPackingDalams', 'createRoute' => 'operator.sampling-packing-dalam.create', 'detailRoute' => 'operator.sampling-packing-dalam.detail', 'detailParam' => 'production_batch_id'],
-
-            // ================= Packing Luar =================
-            ['area' => 'Packing Luar', 'label' => 'Packing Luar', 'relation' => 'packingLuars', 'createRoute' => 'operator.packing-luar.create', 'detailRoute' => 'operator.packing-luar.detail', 'detailParam' => 'id'],
-            ['area' => 'Packing Luar', 'label' => 'Pengemasan Packing Luar', 'relation' => 'pengemasanPackingLuars', 'createRoute' => 'operator.pengemasan-packing-luar.create', 'detailRoute' => 'operator.pengemasan-packing-luar.detail', 'detailParam' => 'id'],
-            ['area' => 'Packing Luar', 'label' => 'Sampling Packing Luar', 'relation' => 'samplingPackingLuars', 'createRoute' => 'operator.sampling-packing-luar.create', 'detailRoute' => 'operator.sampling-packing-luar.detail', 'detailParam' => 'production_batch_id'],
-            ['area' => 'Packing Luar', 'label' => 'Rekapitulasi Packing Luar', 'relation' => 'rekapitulasiPackingLuars', 'createRoute' => 'operator.rekapitulasi-packing-luar.create', 'detailRoute' => 'operator.rekapitulasi-packing-luar.detail', 'detailParam' => 'id'],
-            ['area' => 'Packing Luar', 'label' => 'Karton Box Packing Luar', 'relation' => 'kartonBoxPackingLuar', 'createRoute' => 'operator.karton-box-packing-luar.create', 'detailRoute' => 'operator.karton-box-packing-luar.detail', 'detailParam' => 'id'],
+        // Urutan dan pengelompokan sama kaya sidebar.
+        // Format: relasi => [judul kolom, nama route]
+        $menuPerArea = [
+            'Meat Preparation' => [
+                'produksiBahanBaku'    => ['Produksi Bahan Baku', 'produksi-bahan-baku'],
+                'pengguaanMesins'      => ['Penggunaan Mesin', 'penggunaan-mesin'],
+                'parameterProduks'     => ['Parameter Produk', 'parameter-produk'],
+                'suhuAreas'            => ['Suhu Area', 'suhu-area'],
+                'parameterPemasakans'  => ['Parameter Pemasakan', 'parameter-pemasakan'],
+                'monitoringPemasakans' => ['Monitoring Pemasakan', 'monitoring-pemasakan'],
+                'monitoringLineBasos'  => ['Monitoring Line Baso', 'monitoring-line-baso'],
+            ],
+            'Reject' => [
+                'rejects' => ['Reject', 'reject'],
+            ],
+            'Packing Dalam' => [
+                'packingDalams'                  => ['Packing Dalam', 'packing-dalam'],
+                'standarMesinPackingDalams'      => ['Standar Mesin', 'standar-mesin-packing-dalam'],
+                'pengemasanPlastikPackingDalams' => ['Pengemasan Plastik', 'pengemasan-plastik-packing-dalam'],
+                'metalDetectors'                 => ['Metal Detector', 'metal-detector'],
+                'samplingPackingDalams'          => ['Sampling', 'sampling-packing-dalam'],
+            ],
+            'Packing Luar' => [
+                'packingLuars'             => ['Packing Luar', 'packing-luar'],
+                'pengemasanPackingLuars'   => ['Pengemasan', 'pengemasan-packing-luar'],
+                'samplingPackingLuars'     => ['Sampling', 'sampling-packing-luar'],
+                'rekapitulasiPackingLuars' => ['Rekapitulasi', 'rekapitulasi-packing-luar'],
+                'kartonBoxPackingLuar'     => ['Karton Box', 'karton-box-packing-luar'],
+            ],
         ];
 
-        $relationsToLoad = collect($menuDefinitions)->pluck('relation')->unique()->values()->all();
+        $relations = ['product'];
 
-        $batches = ProductionBatch::with(array_merge(['product'], $relationsToLoad))
+        foreach ($menuPerArea as $menus) {
+            foreach ($menus as $relation => $menu) {
+                $relations[] = $relation;
+            }
+        }
+
+        $batches = ProductionBatch::with($relations)
             ->whereDate('tanggal', $tanggal)
             ->orderBy('shift')
             ->orderBy('kode_batch')
             ->get();
 
-        $menuList = [];
+        $areas          = [];
+        $totalMenu      = 0;
+        $completedCount = 0;
+        $recentInputs   = [];
 
-        foreach ($batches as $batch) {
-            foreach ($menuDefinitions as $def) {
+        foreach ($menuPerArea as $area => $menus) {
+            $columns = [];
+            $rows    = [];
+            $pending = 0;
 
-                /** @var Collection $relationData */
-                $relationData = $batch->{$def['relation']};
-                $inputted     = $relationData instanceof Collection
-                    ? $relationData->isNotEmpty()
-                    : (bool) $relationData;
+            foreach ($menus as $menu) {
+                $columns[] = $menu[0];
+            }
 
-                $detailUrl = null;
+            foreach ($batches as $batch) {
+                $cells  = [];
+                $kurang = 0;
 
-                if ($inputted && Route::has($def['detailRoute'])) {
-                    if ($def['detailParam'] === 'production_batch_id') {
-                        $detailUrl = route($def['detailRoute'], $batch->id);
-                    } elseif ($relationData instanceof Collection && $relationData->isNotEmpty()) {
-                        $detailUrl = route($def['detailRoute'], $relationData->first()->id);
+                foreach ($menus as $relation => $menu) {
+                    $data     = $batch->{$relation}->first();
+                    $inputted = false;
+                    $url      = null;
+
+                    $totalMenu++;
+
+                    if ($data) {
+                        $inputted = true;
+                        $completedCount++;
+
+                        $detailRoute = 'operator.' . $menu[1] . '.detail';
+
+                        if (Route::has($detailRoute)) {
+                            // Menu sampling detailnya pakai id batch
+                            if ($relation == 'samplingPackingDalams' || $relation == 'samplingPackingLuars') {
+                                $url = route($detailRoute, $batch->id);
+                            } else {
+                                $url = route($detailRoute, $data->id);
+                            }
+                        }
+
+                        foreach ($batch->{$relation} as $item) {
+                            $recentInputs[] = [
+                                'area'  => $area,
+                                'menu'  => $menu[0],
+                                'batch' => $batch->kode_batch,
+                                'sort'  => $item->created_at,
+                            ];
+                        }
+                    } else {
+                        $kurang++;
+                        $pending++;
+
+                        $createRoute = 'operator.' . $menu[1] . '.create';
+
+                        if (Route::has($createRoute)) {
+                            $url = route($createRoute, ['production_batch_id' => $batch->id]);
+                        }
                     }
+
+                    $cells[] = [
+                        'label'    => $menu[0],
+                        'inputted' => $inputted,
+                        'url'      => $url,
+                    ];
                 }
 
-                $menuList[] = [
-                    'area'       => $def['area'],
-                    'menu'       => $def['label'],
-                    'keterangan' => sprintf(
-                        '%s - %s',
-                        $batch->kode_batch,
-                        optional($batch->product)->name ?? 'Produk tidak diketahui'
-                    ),
-                    'waktu'      => $batch->shift ? 'Shift ' . $batch->shift : '-',
-                    'inputted'   => $inputted,
-                    'createUrl'  => Route::has($def['createRoute'])
-                        ? route($def['createRoute'], ['production_batch_id' => $batch->id])
-                        : null,
-                    'detailUrl'  => $detailUrl,
+                $rows[] = [
+                    'kode'   => $batch->kode_batch,
+                    'produk' => $batch->product->name ?? 'Produk tidak diketahui',
+                    'shift'  => $batch->shift,
+                    'cells'  => $cells,
+                    'kurang' => $kurang,
                 ];
             }
+
+            $areas[$area] = [
+                'columns' => $columns,
+                'rows'    => $rows,
+                'pending' => $pending,
+            ];
         }
 
-        usort($menuList, fn ($a, $b) => $a['inputted'] <=> $b['inputted']);
+        // Input terbaru di atas, ambil 5
+        usort($recentInputs, function ($a, $b) {
+            return $b['sort'] <=> $a['sort'];
+        });
 
-        $totalMenu      = count($menuList);
-        $completedCount = collect($menuList)->where('inputted', true)->count();
-        $pendingCount   = $totalMenu - $completedCount;
-        $progressPct    = $totalMenu > 0 ? (int) round(($completedCount / $totalMenu) * 100) : 0;
+        $recentInputs = array_slice($recentInputs, 0, 5);
 
-        $recentModels = [
-            'Meat Preparation' => [
-                ProduksiBahanBaku::class   => 'Produksi Bahan Baku',
-                PenggunaanMesin::class     => 'Penggunaan Mesin',
-                ParameterProduk::class     => 'Parameter Produk',
-                SuhuArea::class            => 'Suhu Area',
-                ParameterPemasakan::class  => 'Parameter Pemasakan',
-                MonitoringPemasakan::class => 'Monitoring Pemasakan',
-                MonitoringLineBaso::class  => 'Monitoring Line Baso',
-            ],
-            'Reject' => [
-                Reject::class => 'Reject',
-            ],
-            'Packing Dalam' => [
-                PackingDalam::class                  => 'Packing Dalam',
-                StandarMesinPackingDalam::class      => 'Standar Mesin Packing Dalam',
-                PengemasanPlastikPackingDalam::class => 'Pengemasan Plastik Packing Dalam',
-                MetalDetector::class                 => 'Metal Detector',
-                SamplingPackingDalam::class          => 'Sampling Packing Dalam',
-            ],
-            'Packing Luar' => [
-                PackingLuar::class            => 'Packing Luar',
-                PengemasanPackingLuar::class  => 'Pengemasan Packing Luar',
-                SamplingPackingLuar::class    => 'Sampling Packing Luar',
-                RekapitulasiPackingLuar::class => 'Rekapitulasi Packing Luar',
-                KartonBoxPackingLuar::class   => 'Karton Box Packing Luar',
-            ],
-        ];
+        $progressPct = 0;
 
-        $recentInputs = collect();
-
-        foreach ($recentModels as $area => $menus) {
-            foreach ($menus as $modelClass => $label) {
-                $modelClass::query()
-                    ->latest()
-                    ->take(5)
-                    ->get(['id', 'created_at'])
-                    ->each(function ($row) use (&$recentInputs, $area, $label) {
-                        $recentInputs->push([
-                            'area'  => $area,
-                            'menu'  => $label,
-                            'waktu' => optional($row->created_at)->translatedFormat('d M Y, H:i') ?? '-',
-                            'sort'  => $row->created_at,
-                        ]);
-                    });
-            }
+        if ($totalMenu > 0) {
+            $progressPct = (int) round(($completedCount / $totalMenu) * 100);
         }
-
-        $recentInputs = $recentInputs
-            ->sortByDesc('sort')
-            ->take(5)
-            ->map(fn ($item) => collect($item)->except('sort')->all())
-            ->values()
-            ->all();
 
         return view('pages.dashboard.operator', [
             'user'           => $user,
             'date'           => $tanggal->toDateString(),
-            'processName'    => $batches->count() === 1
-                ? optional($batches->first()->product)->name
-                : ($batches->count() > 1 ? $batches->count() . ' produk berjalan' : null),
-            'line'           => $batches->count() === 1 ? ('Shift ' . $batches->first()->shift) : null,
+            'totalBatch'     => count($batches),
             'totalMenu'      => $totalMenu,
             'completedCount' => $completedCount,
-            'pendingCount'   => $pendingCount,
+            'pendingCount'   => $totalMenu - $completedCount,
             'progressPct'    => $progressPct,
-            'menuList'       => $menuList,
+            'areas'          => $areas,
             'recentInputs'   => $recentInputs,
         ]);
     }
